@@ -76,6 +76,8 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:.005em}
 .top.slim .seal{width:28px;height:28px}
 .top.slim .pill{height:30px}
 .top.away{transform:translateY(-100%)}
+.top .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--star);transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .25s ease}
+.top.slim .prog{opacity:1}
 .top:focus-within{transform:none}
 section[id]{scroll-margin-top:52px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-ai)}
@@ -115,20 +117,28 @@ section[id]{scroll-margin-top:52px}
 .orbits{position:absolute;left:50%;top:50%;width:min(100%,500px);aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
 .orbits .ring{fill:none;stroke:var(--ai-line);stroke-width:1}
 .orbits .ring.dash{stroke-dasharray:2 7}
-.orbits g{transform-origin:250px 250px;animation:spin var(--t,80s) linear infinite}
-.orbits g.rev{animation-direction:reverse}
+.orbits .orb{transform-origin:250px 250px;animation:spin var(--t,80s) linear infinite}
+.orbits .orb.rev{animation-direction:reverse}
+/* chips turn against their orbit so the words stay upright */
+.orbits .chip{transform-box:fill-box;transform-origin:center;animation:spin var(--t,80s) linear infinite reverse}
+.orbits .rev .chip{animation-direction:normal}
+.orbits .chip rect{fill:var(--ai);stroke:var(--ai-line);stroke-width:1}
+.orbits .chip text{font:500 13px var(--mono);fill:var(--on-ai-2);letter-spacing:.02em}
+.orbits .arc{fill:none;stroke:var(--star);stroke-width:2;stroke-linecap:round;stroke-dasharray:22 78;opacity:.9}
 .orbits .sat{fill:var(--on-ai)}
 .orbits .gold{fill:var(--star)}
 .orbits .halo{fill:var(--star);opacity:.18;animation:pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{transform:scale(1.9);opacity:0}}
-.portrait figure{position:relative;margin:0;width:clamp(180px,20vw,250px);aspect-ratio:1;max-width:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px var(--ai),0 0 0 9px var(--ai-line),0 30px 60px rgba(0,0,0,.35)}
+.portrait figure{position:relative;margin:0;width:clamp(180px,20vw,240px);aspect-ratio:1;max-width:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px var(--ai),0 0 0 9px var(--ai-line),0 30px 60px rgba(0,0,0,.35)}
 .portrait figure img{width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr}
   .portrait{min-height:300px;order:-1}
   .portrait figure{width:min(40vw,168px)}
   .orbits{width:min(96vw,330px)}
+  .orbits .chip text{font-size:17px}
+  .orbits .chip rect{stroke-width:1.4}
 }
 
 /* Path */
@@ -401,12 +411,20 @@ td .area{font-size:12.5px;color:var(--muted)}
 .hero-copy>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 .hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}.hero-copy>*:nth-child(4){animation-delay:.18s}.hero-copy>*:nth-child(5){animation-delay:.24s}
 .rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.rv.pre{opacity:0;transform:translateY(22px)}
+.rv.pre{opacity:0;transform:translateY(22px);transition:none}
+.rv.pre.dn{transform:translateY(-22px)}
 .cpath::before{transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .path.pre .cpath::before{transform:scaleX(0)}
 .cpath li{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .path.pre .cpath li{opacity:0;transform:translateY(12px)}
 .cpath li::before{transition:background .4s,border-color .4s,box-shadow .4s;transition-delay:var(--d,0s)}
+/* AIDE² card: the inner loop turns five times for each turn of the outer loop; the link flashes when a rewrite lands */
+.lp{transform-origin:150px 160px;animation:spin 15s linear infinite}
+.lp-i{animation-duration:3s}
+.lp-link{animation:lplink 15s ease-out infinite}
+.lp-tl{stroke-dasharray:1;animation:lptl 15s linear infinite}
+@keyframes lplink{0%{opacity:1}22%,90%{opacity:.22}100%{opacity:1}}
+@keyframes lptl{0%{stroke-dashoffset:1}88%,100%{stroke-dashoffset:0}}
 .draw{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) .3s}
 .card.pre .draw{stroke-dashoffset:1}
 .pg .bar i{transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .25s}
@@ -421,6 +439,7 @@ td .area{font-size:12.5px;color:var(--muted)}
 </head>
 <body>
 <header class="top">
+  <i class="prog" aria-hidden="true"></i>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Dex Hunter, home">
       <svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2eee4"/><path fill="#14214a" fill-rule="evenodd" d="M12 15h13a17 17 0 0 1 0 34H12zM19 21.5h5.5a10.5 10.5 0 0 1 0 21H19z"/><path fill="#c9922f" d="M49 8c.9 5.2 2.8 7.1 8 8-5.2.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8z"/></svg>
@@ -459,9 +478,10 @@ td .area{font-size:12.5px;color:var(--muted)}
     </div>
     <div class="portrait">
       <svg class="orbits" viewBox="0 0 500 500" aria-hidden="true">
-        <g style="--t:70s"><circle class="ring" cx="250" cy="250" r="160"/><circle class="sat" cx="410" cy="250" r="3.5"/></g>
-        <g class="rev" style="--t:110s"><circle class="ring dash" cx="250" cy="250" r="200"/><circle class="halo" cx="108.6" cy="108.6" r="9"/><path class="gold" d="M108.6 96.6c1.2 7 3.4 9.4 10.4 10.6-7 1.2-9.2 3.6-10.4 10.6-1.2-7-3.4-9.4-10.4-10.6 7-1.2 9.2-3.6 10.4-10.6z"/></g>
-        <g style="--t:160s"><circle class="ring" cx="250" cy="250" r="242"/><circle class="sat" cx="250" cy="492" r="2.5" opacity=".7"/><circle class="sat" cx="40.4" cy="129" r="2" opacity=".5"/></g>
+        <circle class="ring" cx="250" cy="250" r="168"/><circle class="ring dash" cx="250" cy="250" r="226"/>
+        <g class="orb" style="--t:14s"><circle class="arc" cx="250" cy="250" r="140" pathLength="100"/><circle class="gold" cx="390" cy="250" r="5"/></g>
+        <g class="orb" style="--t:48s"><g class="chip" style="--t:48s"><rect x="387.0" y="235" width="62" height="30" rx="15"/><text x="418" y="255" text-anchor="middle">code</text></g><g class="chip" style="--t:48s"><rect x="49.0" y="235" width="66" height="30" rx="15"/><text x="82" y="255" text-anchor="middle">tools</text></g></g>
+        <g class="orb rev" style="--t:80s"><g class="chip" style="--t:80s"><rect x="206.0" y="9" width="88" height="30" rx="15"/><text x="250" y="29" text-anchor="middle">context</text></g><g class="chip" style="--t:80s"><rect x="215.0" y="461" width="70" height="30" rx="15"/><text x="250" y="481" text-anchor="middle">skills</text></g><circle class="halo" cx="90.2" cy="90.2" r="9"/><path class="gold" d="M90.2 78.2c1.2 7 3.4 9.4 10.4 10.6-7 1.2-9.2 3.6-10.4 10.6-1.2-7-3.4-9.4-10.4-10.6 7-1.2 9.2-3.6 10.4-10.6z"/></g>
       </svg>
       <figure><img src="https://avatars.githubusercontent.com/u/6930518?v=4&amp;s=600" alt="Portrait of Dex Hunter" width="250" height="250" onerror="this.onerror=null;this.src='assets/avatar.jpg'"></figure>
     </div>
@@ -553,12 +573,16 @@ td .area{font-size:12.5px;color:var(--muted)}
               <circle cx="150" cy="160" r="112"/><circle cx="150" cy="160" r="58"/>
               <path d="M224 76 H292 M206 176 H292 M300 268 H540 M540 263 V273"/>
             </g>
-            <g stroke="#e6b75e" stroke-width="2.2" fill="none"><path class="draw" pathLength="1" d="M150 48 A112 112 0 0 1 247 216"/><path class="draw" pathLength="1" d="M150 48 V102"/></g>
-            <path class="draw" pathLength="1" d="M150 102 A58 58 0 0 1 200.2 189" stroke="rgba(242,238,228,.7)" stroke-width="1.8" fill="none"/>
+            <path class="lp-link" d="M150 48 V102" stroke="#e6b75e" stroke-width="2.2" fill="none"/>
+            <g class="lp lp-o"><path d="M150 48 A112 112 0 0 0 53 216" stroke="url(#lp-g)" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="150" cy="48" r="8" fill="#e6b75e"/></g>
+            <g class="lp lp-i"><path d="M150 102 A58 58 0 0 0 99.8 189" stroke="url(#lp-w)" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="150" cy="102" r="6.5" fill="#f2eee4"/></g>
+            <defs>
+              <linearGradient id="lp-g" gradientUnits="userSpaceOnUse" x1="150" y1="48" x2="53" y2="216"><stop offset="0" stop-color="#e6b75e"/><stop offset="1" stop-color="#e6b75e" stop-opacity="0"/></linearGradient>
+              <linearGradient id="lp-w" gradientUnits="userSpaceOnUse" x1="150" y1="102" x2="99.8" y2="189"><stop offset="0" stop-color="#f2eee4" stop-opacity=".8"/><stop offset="1" stop-color="#f2eee4" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path class="lp-tl" pathLength="1" d="M300 268 H506" stroke="#e6b75e" stroke-width="2" fill="none"/>
             <g font-family="Geist Mono, monospace" font-size="12" fill="rgba(242,238,228,.62)">
-              <circle cx="150" cy="48" r="8" fill="#e6b75e"/>
-              <circle cx="150" cy="102" r="6.5" fill="#f2eee4"/>
-              <text x="140" y="80" text-anchor="end" fill="#e6b75e">rewrites</text>
+              <text class="lp-link" x="140" y="80" text-anchor="end" fill="#e6b75e">rewrites</text>
               <rect x="145" y="155" width="10" height="10" rx="2" fill="rgba(242,238,228,.45)"/><text x="150" y="184" text-anchor="middle">task</text>
               <text x="300" y="80" fill="#f2eee4">outer loop</text>
               <text x="300" y="99">rewrites the agent's code,</text>
@@ -828,9 +852,10 @@ td .area{font-size:12.5px;color:var(--muted)}
     function play(){ctl.played=true;fig.classList.remove('wait','done');if(ctl.run)ctl.run(function(){fig.classList.add('done')})}
     function go(){var nw=Math.round(box.clientWidth);if(!nw||nw===w)return;w=nw;while(svg.firstChild)svg.removeChild(svg.firstChild);tip.classList.remove('show');draw(svg,box,tip,w,ctl)}
     if(anim){fig.classList.add('wait','can');
-      // play once a third of the figure is on screen, or at once if a jump link carried the reader past it
+      // play whenever a third of the figure is on screen; re-arm once it has scrolled fully away
       var tick=0,check=function(){tick=0;var r=fig.getBoundingClientRect(),vh=innerHeight;
-        if(r.bottom<0||Math.min(r.bottom,vh)-Math.max(r.top,0)>=Math.min(r.height,vh)*.35){removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);play()}};
+        if(Math.min(r.bottom,vh)-Math.max(r.top,0)>=Math.min(r.height,vh)*.35){if(!ctl.played)play()}
+        else if(ctl.played&&(r.bottom<0||r.top>vh)){fig.classList.add('wait');fig.classList.remove('done');ctl.played=false;w=0;go()}};
       var onScroll=function(){if(!tick)tick=requestAnimationFrame(check)};
       addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);requestAnimationFrame(check);
       fig.querySelector('.replay').addEventListener('click',function(){fig.classList.add('wait');fig.classList.remove('done');ctl.played=false;w=0;go();void fig.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(play)})});}
@@ -947,17 +972,26 @@ td .area{font-size:12.5px;color:var(--muted)}
   });
   document.querySelectorAll('.cpath li').forEach(function(li,i){li.style.setProperty('--d',(0.2+i*0.18)+'s')});
   function count(span){
-    var to=parseFloat(span.dataset.to),dec=+(span.dataset.dec||0),suf=span.dataset.suf||'',t0=null,dur=1400;
+    var to=parseFloat(span.dataset.to),dec=+(span.dataset.dec||0),suf=span.dataset.suf||'',t0=null,dur=2200;
     function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);span.textContent=(to*k).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)}
     span.textContent=(0).toFixed(dec)+suf; requestAnimationFrame(step);
   }
   var io=new IntersectionObserver(function(entries){entries.forEach(function(e){
-    if(!e.isIntersecting) return; var el=e.target; el.classList.remove('pre'); io.unobserve(el);
-    if(el.classList.contains('stats')) el.querySelectorAll('[data-to]').forEach(count);
-  })},{rootMargin:'0px 0px -12% 0px',threshold:0.12});
+    var el=e.target,r=e.boundingClientRect;
+    if(e.isIntersecting){ if(!el.classList.contains('pre')&&el.dataset.seen) return; el.dataset.seen=1; el.classList.remove('pre');
+      if(el.classList.contains('stats')) el.querySelectorAll('[data-to]').forEach(count); }
+    // re-arm only once the element is wholly off screen, so nothing blinks at the edges
+    else if(el.dataset.seen&&(r.bottom<0||r.top>innerHeight)){ if(!el.classList.contains('path')) el.classList.add('rv'); el.classList.toggle('dn',r.bottom<0); el.classList.add('pre'); el.dataset.seen=''; }
+  })},{rootMargin:'0px 0px -8% 0px',threshold:[0,0.12]});
   els.forEach(function(el){
-    if(el.getBoundingClientRect().top>innerHeight*0.92){ if(!el.classList.contains('path')) el.classList.add('rv'); el.classList.add('pre'); io.observe(el); }
+    if(el.getBoundingClientRect().top>innerHeight*0.92){ if(!el.classList.contains('path')) el.classList.add('rv'); el.classList.add('pre'); }
+    else el.dataset.seen=1;
+    io.observe(el);
   });
+  // page progress along the bottom edge of the header
+  var bar=document.querySelector('.top .prog');
+  if(bar){var t=0,pr=function(){t=0;var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'};
+    addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(pr)},{passive:true});pr();}
 })();
 (function(){
   var btn=document.getElementById('copy'), code=document.getElementById('email');
