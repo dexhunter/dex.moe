@@ -67,10 +67,19 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:.005em}
 .dark .arrow{color:var(--on-ai)}
 
 /* Header */
-.top{position:absolute;inset:0 0 auto 0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid transparent;transition:transform .32s cubic-bezier(.3,.7,.2,1),background-color .25s ease,border-color .25s ease}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px;transition:height .25s ease}
+/* Collapsed: a slim bar once the page is scrolled; it slides away going down and returns going up */
+.top.slim{background:rgba(15,26,60,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom-color:var(--ai-line)}
+.top.slim .wrap{height:52px}
+.top.slim .brand small{display:none}
+.top.slim .seal{width:28px;height:28px}
+.top.slim .pill{height:30px}
+.top.away{transform:translateY(-100%)}
+.top:focus-within{transform:none}
+section[id]{scroll-margin-top:52px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-ai)}
-.seal{width:36px;height:36px;display:block;flex:none}
+.seal{width:36px;height:36px;display:block;flex:none;transition:width .25s ease,height .25s ease}
 .brand b{font:600 17px/1.1 var(--serif);display:block}
 .brand small{font:400 11px/1.2 var(--sans);color:var(--on-ai-3);letter-spacing:.08em}
 .nav{display:flex;align-items:center;gap:26px}
@@ -911,6 +920,18 @@ td .area{font-size:12.5px;color:var(--muted)}
     svg.onfocus=function(){if(svg.matches(':focus-visible'))show(pts[2])};
     svg.onkeydown=function(e){var d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!d)return;e.preventDefault();var i=cur?pts.indexOf(cur):2;show(pts[Math.max(0,Math.min(pts.length-1,i+(cur?d:0)))])};
   });
+})();
+</script>
+<script>
+(function(){
+  // Header: full height at the top of the page, slim once scrolled, hidden while scrolling down
+  var top=document.querySelector('.top');if(!top)return;
+  var last=scrollY,tick=0;
+  function upd(){tick=0;var y=Math.max(0,scrollY),d=y-last;
+    top.classList.toggle('slim',y>24);
+    if(y<=120)top.classList.remove('away');else if(d>6)top.classList.add('away');else if(d<-6)top.classList.remove('away');
+    if(Math.abs(d)>6||y<=24)last=y}
+  addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});upd();
 })();
 </script>
 <script>
