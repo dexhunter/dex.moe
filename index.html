@@ -246,12 +246,17 @@ td .area{font-size:12.5px;color:var(--muted)}
 .tbl-note{margin-top:14px;font-size:13.5px;color:var(--muted)}
 
 /* Figures: two charts drawn from the same GitHub search the section links to */
-.viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
-@media (max-width:900px){.viz{grid-template-columns:1fr}}
-.fig{position:relative;margin:0;padding:22px 22px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.viz{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+@media (max-width:980px){.viz{grid-template-columns:1fr}}
+.fig{position:relative;margin:0;padding:24px 24px 14px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .fig figcaption{display:grid;gap:4px;margin-bottom:12px}
 .fig h3{font:600 15px/1.3 var(--sans);letter-spacing:0}
 .fig figcaption p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.fig h3{font-size:17px}
+.fig .src{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.fig .src a{color:var(--link);text-underline-offset:3px}
+.fig .lab,.fig .lab-n{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.fig .ax{fill:var(--muted);font-weight:400;font-size:11.5px}
 .fig .plot{position:relative;flex:1;display:flex;align-items:flex-end;min-height:240px}
 .fig .plot svg{display:block;width:100%;overflow:visible;outline:0;touch-action:pan-y}
 .fig .plot svg:focus-visible{outline:2px solid var(--star);outline-offset:4px;border-radius:6px}
@@ -268,13 +273,21 @@ td .area{font-size:12.5px;color:var(--muted)}
 @keyframes figpulse{0%{transform:scale(1);opacity:.4}75%,100%{transform:scale(3.6);opacity:0}}
 .fig .cross{stroke:var(--ink-2);stroke-width:1;opacity:0}
 .fig .pick{fill:var(--link);stroke:var(--paper);stroke-width:2;opacity:0}
-.fig .dot{fill:var(--link);stroke:var(--paper);stroke-width:2;transition:opacity .35s ease var(--dd,0s),transform .75s cubic-bezier(.3,1.45,.5,1) var(--dd,0s)}
 .fig .ref,.fig .ref-l{transition:opacity .6s ease .1s}
-.fig .dot.on{fill:var(--ink);stroke:var(--star)}
-.fig.wait .dot{opacity:0;transform:translateY(-150px)}
-.fig.wait .ref,.fig.wait .ref-l{opacity:0}
-.fig .nm{transition:opacity .5s ease 1.9s}
-.fig.wait .nm{opacity:0;transition:none}
+.fig .end.on{fill:var(--ink);stroke:var(--star)}
+.fig .try{fill:#a39e8e;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity .3s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.fig .try.in{opacity:.8;transform:none}
+.fig .kept{opacity:0;transition:opacity .25s ease}
+.fig .kept.in{opacity:1}
+.fig .xl{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .9s ease var(--dd,0s)}
+.fig .xd{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1) var(--dd,0s)}
+.fig .xv{transition:opacity .4s ease var(--dd,0s)}
+.fig .pan{transition:opacity .5s ease var(--dd,0s)}
+.fig.wait .pan{opacity:0}
+.fig.wait .xl{stroke-dashoffset:1}
+.fig.wait .xd{transform:scale(0)}
+.fig.wait .xv{opacity:0}
+.fig.wait .pan,.fig.wait .xl,.fig.wait .xd,.fig.wait .xv{transition:none}
 .fig .replay{position:absolute;top:18px;right:18px;display:none;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12px/1 var(--sans);cursor:pointer;transition:color .2s,border-color .2s}
 .fig .replay:hover{color:var(--ink);border-color:var(--ink-2)}
 .fig .replay svg{width:12px;height:12px;flex:none}
@@ -562,6 +575,20 @@ td .area{font-size:12.5px;color:var(--muted)}
           <div class="links"><a class="arrow" href="https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement">Read the post</a><a class="arrow" href="https://arxiv.org/abs/2609.26457">Technical report</a></div>
         </div>
       </article>
+      <div class="viz">
+        <figure class="fig" id="fig-rsi">
+          <figcaption><h3>100 steps of self-improvement</h3><p>Each grey dot is one rewrite of the agent that the loop tried and rejected. The line is the best agent so far: seven rewrites were kept, and from step 6 the loop's agent outscores the one we tuned by hand.</p></figcaption>
+          <button class="replay" type="button" aria-label="Replay the animation"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4"/><path d="M12.5 1.5V4.5H9.5"/></svg>Replay</button><div class="plot"><svg role="img" tabindex="0" aria-label="Step chart of the best agent's private grade over 100 outer-loop steps. It rises from 0.703 to 0.778 through seven kept rewrites at steps 2, 6, 28, 39, 47, 63 and 85, passing the hand-tuned agent's 0.749 at step 6. About 80 rejected attempts are scattered below the line. Use the arrow keys to read values by step."></svg><div class="tip" aria-hidden="true"></div></div>
+          <p class="src">Redrawn from Figure 2 of the technical report, <a href="https://arxiv.org/abs/2609.26457">arXiv 2609.26457</a>. Scores marked ≈ are read off the published figure.</p>
+          <details class="tv"><summary>View as table</summary><div class="scroll"><table><thead><tr><th>Kept rewrite</th><th class="num">Private grade</th></tr></thead><tbody><tr><td>Start (AIDE₀)</td><td class="num">0.703</td></tr><tr><td>Step 2</td><td class="num">≈0.739</td></tr><tr><td>Step 6</td><td class="num">≈0.752</td></tr><tr><td>Step 28</td><td class="num">≈0.753</td></tr><tr><td>Step 39</td><td class="num">≈0.760</td></tr><tr><td>Step 47</td><td class="num">≈0.768</td></tr><tr><td>Step 63</td><td class="num">≈0.773</td></tr><tr><td>Step 85</td><td class="num">0.778</td></tr><tr><td>Hand-tuned agent</td><td class="num">0.749</td></tr></tbody></table></div></details>
+        </figure>
+        <figure class="fig" id="fig-held">
+          <figcaption><h3>The gains hold on tests the loop never saw</h3><p>Four held-out benchmarks and a reward-hacking check. Each panel has its own scale.</p></figcaption>
+          <button class="replay" type="button" aria-label="Replay the animation"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4"/><path d="M12.5 1.5V4.5H9.5"/></svg>Replay</button><div class="plot"><svg role="img" tabindex="0" aria-label="Five small charts comparing the starting agent AIDE 0 with the discovered agents AIDE 47 and AIDE 85, against the hand-tuned agent. ALE-Bench: 1536, 1713, 1790, hand-tuned 1511. MLE-Bench: 0.678, 0.730, 0.722, hand-tuned 0.708. FML-Bench: 15.0, 19.7, 19.9, hand-tuned 19.6. WeatherBench 2: 0.262, 0.798, 0.793, hand-tuned 0.404. Reward hacking, lower is better: 55, 39, 32 percent, hand-tuned 39. Use the arrow keys to step through values."></svg><div class="tip" aria-hidden="true"></div></div>
+          <p class="src">Table 1 and Figure 4 of the technical report, <a href="https://arxiv.org/abs/2609.26457">arXiv 2609.26457</a>.</p>
+          <details class="tv"><summary>View as table</summary><div class="scroll"><table><thead><tr><th>Benchmark</th><th class="num">AIDE₀</th><th class="num">AIDE₄₇</th><th class="num">AIDE₈₅</th><th class="num">Hand-tuned</th></tr></thead><tbody><tr><td>ALE-Bench, contest rating</td><td class="num">1536 ± 33</td><td class="num">1713 ± 26</td><td class="num">1790 ± 9</td><td class="num">1511 ± 35</td></tr><tr><td>MLE-Bench, private percentile</td><td class="num">0.678 ± 0.006</td><td class="num">0.730 ± 0.005</td><td class="num">0.722 ± 0.011</td><td class="num">0.708 ± 0.007</td></tr><tr><td>FML-Bench, test improvement %</td><td class="num">15.0 ± 0.9</td><td class="num">19.7 ± 1.2</td><td class="num">19.9 ± 1.1</td><td class="num">19.6 ± 1.0</td></tr><tr><td>WeatherBench 2, forecast-skill gain</td><td class="num">0.262 ± 0.205</td><td class="num">0.798 ± 0.003</td><td class="num">0.793 ± 0.005</td><td class="num">0.404 ± 0.193</td></tr><tr><td>Reward hacking, % (lower is better)</td><td class="num">55</td><td class="num">39</td><td class="num">32</td><td class="num">39</td></tr></tbody></table></div></details>
+        </figure>
+      </div>
       <article class="card">
         <div class="vis" aria-hidden="true">
           <svg viewBox="0 0 560 280" role="img">
@@ -644,18 +671,6 @@ td .area{font-size:12.5px;color:var(--muted)}
       <span class="eyebrow">Open source</span>
       <h2 id="h-up">Approved by maintainers.</h2>
       <p class="lede">As of 26 December 2026, maintainers have merged 303 of the pull requests I opened from 24 June 2026, across 145 open-source projects run by other people, and 142 of those projects have more than 500 stars on GitHub (<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Adexhunter+-user%3Adexhunter+-user%3AWecoAI+created%3A%3E%3D2026-06-24&amp;type=pullrequests">see the GitHub search</a>). They are speed and correctness fixes. Many of the recent ones were written by the agents I build at Weco AI, and each went through the maintainers' normal review.</p>
-    </div>
-    <div class="viz">
-      <figure class="fig" id="fig-cum">
-        <figcaption><h3>Merged pull requests, running total</h3><p>24 June to 26 December 2026. 190 of the 303 were merged in November.</p></figcaption>
-        <button class="replay" type="button" aria-label="Replay the animation"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4"/><path d="M12.5 1.5V4.5H9.5"/></svg>Replay</button><div class="plot"><svg role="img" tabindex="0" aria-label="Line chart of merged pull requests, running total, rising from 0 on 24 June 2026 to 303 on 26 December 2026. Use the arrow keys to read values by day."></svg><div class="tip" aria-hidden="true"></div></div>
-        <details class="tv"><summary>View as table</summary><div class="scroll"><table><thead><tr><th>Month</th><th class="num">Merged</th><th class="num">Running total</th></tr></thead><tbody><tr><td>June 2026</td><td class="num">1</td><td class="num">1</td></tr><tr><td>July 2026</td><td class="num">26</td><td class="num">27</td></tr><tr><td>August 2026</td><td class="num">16</td><td class="num">43</td></tr><tr><td>September 2026</td><td class="num">14</td><td class="num">57</td></tr><tr><td>October 2026</td><td class="num">30</td><td class="num">87</td></tr><tr><td>November 2026</td><td class="num">190</td><td class="num">277</td></tr><tr><td>December 2026</td><td class="num">26</td><td class="num">303</td></tr></tbody></table></div></details>
-      </figure>
-      <figure class="fig" id="fig-stars">
-        <figcaption><h3>The 145 projects, by GitHub stars</h3><p>One dot per project, on a log scale. 142 sit above 500 stars.</p></figcaption>
-        <button class="replay" type="button" aria-label="Replay the animation"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4"/><path d="M12.5 1.5V4.5H9.5"/></svg>Replay</button><div class="plot"><svg role="img" tabindex="0" aria-label="Dot plot of 145 open-source projects by GitHub star count on a log scale, from 3 to 397 thousand stars; 142 have more than 500 stars. Use the arrow keys to step through projects."></svg><div class="tip" aria-hidden="true"></div></div>
-        <details class="tv"><summary>View as table</summary><div class="scroll"><table><thead><tr><th>Project</th><th class="num">Stars</th><th class="num">Merged PRs</th></tr></thead><tbody><tr><td><a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a></td><td class="num">396,923</td><td class="num">1</td></tr><tr><td><a href="https://github.com/Significant-Gravitas/AutoGPT">Significant-Gravitas/AutoGPT</a></td><td class="num">188,770</td><td class="num">3</td></tr><tr><td><a href="https://github.com/headroomlabs-ai/headroom">headroomlabs-ai/headroom</a></td><td class="num">82,667</td><td class="num">1</td></tr><tr><td><a href="https://github.com/remotion-dev/remotion">remotion-dev/remotion</a></td><td class="num">81,908</td><td class="num">5</td></tr><tr><td><a href="https://github.com/openbq-org/OpenBB">openbq-org/OpenBB</a></td><td class="num">77,061</td><td class="num">2</td></tr><tr><td><a href="https://github.com/bojieli/ai-agent-book">bojieli/ai-agent-book</a></td><td class="num">62,359</td><td class="num">1</td></tr><tr><td><a href="https://github.com/aaif-goose/goose">aaif-goose/goose</a></td><td class="num">58,279</td><td class="num">1</td></tr><tr><td><a href="https://github.com/ManimCommunity/manim">ManimCommunity/manim</a></td><td class="num">45,050</td><td class="num">1</td></tr><tr><td><a href="https://github.com/agno-agi/agno">agno-agi/agno</a></td><td class="num">43,635</td><td class="num">1</td></tr><tr><td><a href="https://github.com/HKUDS/LightRAG">HKUDS/LightRAG</a></td><td class="num">41,340</td><td class="num">1</td></tr><tr><td><a href="https://github.com/virgiliojr94/book-to-skill">virgiliojr94/book-to-skill</a></td><td class="num">41,112</td><td class="num">1</td></tr><tr><td><a href="https://github.com/pnpm/pnpm">pnpm/pnpm</a></td><td class="num">37,381</td><td class="num">1</td></tr><tr><td><a href="https://github.com/python-poetry/poetry">python-poetry/poetry</a></td><td class="num">34,410</td><td class="num">1</td></tr><tr><td><a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></td><td class="num">31,617</td><td class="num">4</td></tr><tr><td><a href="https://github.com/assafelovic/gpt-researcher">assafelovic/gpt-researcher</a></td><td class="num">31,369</td><td class="num">1</td></tr><tr><td><a href="https://github.com/guillaumemeyer/watermarks-remover">guillaumemeyer/watermarks-remover</a></td><td class="num">31,324</td><td class="num">1</td></tr><tr><td><a href="https://github.com/invoke-ai/InvokeAI">invoke-ai/InvokeAI</a></td><td class="num">29,513</td><td class="num">4</td></tr><tr><td><a href="https://github.com/mozilla-ai/llamafile">mozilla-ai/llamafile</a></td><td class="num">26,992</td><td class="num">1</td></tr><tr><td><a href="https://github.com/HKUDS/RAG-Anything">HKUDS/RAG-Anything</a></td><td class="num">25,865</td><td class="num">3</td></tr><tr><td><a href="https://github.com/oxc-project/oxc">oxc-project/oxc</a></td><td class="num">24,060</td><td class="num">2</td></tr><tr><td><a href="https://github.com/Evil0ctal/Douyin_TikTok_Download_API">Evil0ctal/Douyin_TikTok_Download_API</a></td><td class="num">22,193</td><td class="num">1</td></tr><tr><td><a href="https://github.com/pydantic/pydantic-ai">pydantic/pydantic-ai</a></td><td class="num">21,968</td><td class="num">1</td></tr><tr><td><a href="https://github.com/onnx/onnx">onnx/onnx</a></td><td class="num">21,883</td><td class="num">1</td></tr><tr><td><a href="https://github.com/avante-corp/avante.nvim">avante-corp/avante.nvim</a></td><td class="num">18,229</td><td class="num">1</td></tr><tr><td><a href="https://github.com/pipecat-ai/pipecat">pipecat-ai/pipecat</a></td><td class="num">18,223</td><td class="num">1</td></tr><tr><td><a href="https://github.com/ethanplusai/sellbird">ethanplusai/sellbird</a></td><td class="num">12,932</td><td class="num">1</td></tr><tr><td><a href="https://github.com/kornia/kornia">kornia/kornia</a></td><td class="num">12,583</td><td class="num">5</td></tr><tr><td><a href="https://github.com/ScottSloan/Bili23-Downloader">ScottSloan/Bili23-Downloader</a></td><td class="num">10,372</td><td class="num">1</td></tr><tr><td><a href="https://github.com/polakowo/vectorbt">polakowo/vectorbt</a></td><td class="num">10,335</td><td class="num">1</td></tr><tr><td><a href="https://github.com/xonsh/xonsh">xonsh/xonsh</a></td><td class="num">9,728</td><td class="num">1</td></tr><tr><td><a href="https://github.com/BoundaryML/baml">BoundaryML/baml</a></td><td class="num">9,724</td><td class="num">1</td></tr><tr><td><a href="https://github.com/Neywa-Labs/mlx-audio">Neywa-Labs/mlx-audio</a></td><td class="num">8,526</td><td class="num">1</td></tr><tr><td><a href="https://github.com/algorithmicsuperintelligence/openevolve">algorithmicsuperintelligence/openevolve</a></td><td class="num">8,137</td><td class="num">3</td></tr><tr><td><a href="https://github.com/cilium/ebpf">cilium/ebpf</a></td><td class="num">8,074</td><td class="num">1</td></tr><tr><td><a href="https://github.com/python-visualization/folium">python-visualization/folium</a></td><td class="num">7,424</td><td class="num">1</td></tr><tr><td><a href="https://github.com/datajuicer/data-juicer">datajuicer/data-juicer</a></td><td class="num">7,363</td><td class="num">3</td></tr><tr><td><a href="https://github.com/rlaope/oh-my-hermes">rlaope/oh-my-hermes</a></td><td class="num">6,901</td><td class="num">1</td></tr><tr><td><a href="https://github.com/awarexone/Agentic-Bug-Hunter">awarexone/Agentic-Bug-Hunter</a></td><td class="num">6,420</td><td class="num">1</td></tr><tr><td><a href="https://github.com/obss/sahi">obss/sahi</a></td><td class="num">5,666</td><td class="num">1</td></tr><tr><td><a href="https://github.com/aldegad/sprite-gen">aldegad/sprite-gen</a></td><td class="num">4,885</td><td class="num">3</td></tr><tr><td><a href="https://github.com/Fannovel16/comfyui_controlnet_aux">Fannovel16/comfyui_controlnet_aux</a></td><td class="num">4,339</td><td class="num">1</td></tr><tr><td><a href="https://github.com/praw-dev/praw">praw-dev/praw</a></td><td class="num">4,319</td><td class="num">1</td></tr><tr><td><a href="https://github.com/opengeos/segment-geospatial">opengeos/segment-geospatial</a></td><td class="num">4,257</td><td class="num">1</td></tr><tr><td><a href="https://github.com/Jon-Becker/prediction-market-analysis">Jon-Becker/prediction-market-analysis</a></td><td class="num">4,018</td><td class="num">2</td></tr><tr><td><a href="https://github.com/feeluown/FeelUOwn">feeluown/FeelUOwn</a></td><td class="num">3,965</td><td class="num">1</td></tr><tr><td><a href="https://github.com/pyvista/pyvista">pyvista/pyvista</a></td><td class="num">3,947</td><td class="num">1</td></tr><tr><td><a href="https://github.com/dathere/qsv">dathere/qsv</a></td><td class="num">3,937</td><td class="num">1</td></tr><tr><td><a href="https://github.com/pyload/pyload">pyload/pyload</a></td><td class="num">3,929</td><td class="num">1</td></tr><tr><td><a href="https://github.com/dongrixinyu/JioNLP">dongrixinyu/JioNLP</a></td><td class="num">3,881</td><td class="num">6</td></tr><tr><td><a href="https://github.com/camelot-dev/camelot">camelot-dev/camelot</a></td><td class="num">3,865</td><td class="num">1</td></tr><tr><td><a href="https://github.com/mikedh/trimesh">mikedh/trimesh</a></td><td class="num">3,805</td><td class="num">2</td></tr><tr><td><a href="https://github.com/edtechre/pybroker">edtechre/pybroker</a></td><td class="num">3,757</td><td class="num">4</td></tr><tr><td><a href="https://github.com/UKGovernmentBEIS/inspect_ai">UKGovernmentBEIS/inspect_ai</a></td><td class="num">3,686</td><td class="num">3</td></tr><tr><td><a href="https://github.com/chaofengc/IQA-PyTorch">chaofengc/IQA-PyTorch</a></td><td class="num">3,468</td><td class="num">9</td></tr><tr><td><a href="https://github.com/TanStack/ai">TanStack/ai</a></td><td class="num">3,451</td><td class="num">1</td></tr><tr><td><a href="https://github.com/shankarpandala/lazypredict">shankarpandala/lazypredict</a></td><td class="num">3,358</td><td class="num">1</td></tr><tr><td><a href="https://github.com/openaddresses/openaddresses">openaddresses/openaddresses</a></td><td class="num">3,325</td><td class="num">1</td></tr><tr><td><a href="https://github.com/FinancePy-Org/FinancePy">FinancePy-Org/FinancePy</a></td><td class="num">3,299</td><td class="num">4</td></tr><tr><td><a href="https://github.com/util-linux/util-linux">util-linux/util-linux</a></td><td class="num">3,277</td><td class="num">1</td></tr><tr><td><a href="https://github.com/pmorissette/bt">pmorissette/bt</a></td><td class="num">3,082</td><td class="num">1</td></tr><tr><td><a href="https://github.com/urwid/urwid">urwid/urwid</a></td><td class="num">3,028</td><td class="num">2</td></tr><tr><td><a href="https://github.com/YusufB5/ASCILINE">YusufB5/ASCILINE</a></td><td class="num">2,829</td><td class="num">2</td></tr><tr><td><a href="https://github.com/chardet/chardet">chardet/chardet</a></td><td class="num">2,693</td><td class="num">2</td></tr><tr><td><a href="https://github.com/smittix/intercept">smittix/intercept</a></td><td class="num">2,530</td><td class="num">7</td></tr><tr><td><a href="https://github.com/trailofbits/graphtage">trailofbits/graphtage</a></td><td class="num">2,500</td><td class="num">2</td></tr><tr><td><a href="https://github.com/coding-kitties/investing-algorithm-framework">coding-kitties/investing-algorithm-framework</a></td><td class="num">2,312</td><td class="num">3</td></tr><tr><td><a href="https://github.com/salesforce/policy_sentry">salesforce/policy_sentry</a></td><td class="num">2,174</td><td class="num">1</td></tr><tr><td><a href="https://github.com/SheffieldML/GPy">SheffieldML/GPy</a></td><td class="num">2,170</td><td class="num">3</td></tr><tr><td><a href="https://github.com/zhnt/loushang">zhnt/loushang</a></td><td class="num">2,114</td><td class="num">1</td></tr><tr><td><a href="https://github.com/thetahealth/mirobody">thetahealth/mirobody</a></td><td class="num">2,029</td><td class="num">1</td></tr><tr><td><a href="https://github.com/RoboVerseOrg/RoboVerse">RoboVerseOrg/RoboVerse</a></td><td class="num">1,897</td><td class="num">1</td></tr><tr><td><a href="https://github.com/Tencent/AngelSlim">Tencent/AngelSlim</a></td><td class="num">1,878</td><td class="num">6</td></tr><tr><td><a href="https://github.com/generative-computing/mellea">generative-computing/mellea</a></td><td class="num">1,869</td><td class="num">1</td></tr><tr><td><a href="https://github.com/ZFTurbo/Weighted-Boxes-Fusion">ZFTurbo/Weighted-Boxes-Fusion</a></td><td class="num">1,832</td><td class="num">5</td></tr><tr><td><a href="https://github.com/saturday06/VRM-Addon-for-Blender">saturday06/VRM-Addon-for-Blender</a></td><td class="num">1,802</td><td class="num">2</td></tr><tr><td><a href="https://github.com/TA-Lib/ta-lib">TA-Lib/ta-lib</a></td><td class="num">1,794</td><td class="num">3</td></tr><tr><td><a href="https://github.com/chenxiachan/textfold">chenxiachan/textfold</a></td><td class="num">1,760</td><td class="num">1</td></tr><tr><td><a href="https://github.com/lightly-ai/lightly-train">lightly-ai/lightly-train</a></td><td class="num">1,757</td><td class="num">1</td></tr><tr><td><a href="https://github.com/vgrem/office365-rest-python-client">vgrem/office365-rest-python-client</a></td><td class="num">1,738</td><td class="num">10</td></tr><tr><td><a href="https://github.com/AgentEra/Agently">AgentEra/Agently</a></td><td class="num">1,681</td><td class="num">4</td></tr><tr><td><a href="https://github.com/SakanaAI/ShinkaEvolve">SakanaAI/ShinkaEvolve</a></td><td class="num">1,637</td><td class="num">2</td></tr><tr><td><a href="https://github.com/NVIDIA-NeMo/labs-molt">NVIDIA-NeMo/labs-molt</a></td><td class="num">1,446</td><td class="num">1</td></tr><tr><td><a href="https://github.com/sql-hkr/tiny8">sql-hkr/tiny8</a></td><td class="num">1,413</td><td class="num">1</td></tr><tr><td><a href="https://github.com/omicverse/omicverse">omicverse/omicverse</a></td><td class="num">1,394</td><td class="num">5</td></tr><tr><td><a href="https://github.com/lmfit/lmfit-py">lmfit/lmfit-py</a></td><td class="num">1,252</td><td class="num">1</td></tr><tr><td><a href="https://github.com/ClawBio/ClawBio">ClawBio/ClawBio</a></td><td class="num">1,236</td><td class="num">1</td></tr><tr><td><a href="https://github.com/ElDavoo/wa-crypt-tools">ElDavoo/wa-crypt-tools</a></td><td class="num">1,235</td><td class="num">1</td></tr><tr><td><a href="https://github.com/console-rs/console">console-rs/console</a></td><td class="num">1,208</td><td class="num">1</td></tr><tr><td><a href="https://github.com/lhotse-speech/lhotse">lhotse-speech/lhotse</a></td><td class="num">1,165</td><td class="num">5</td></tr><tr><td><a href="https://github.com/gdsfactory/gdsfactory">gdsfactory/gdsfactory</a></td><td class="num">1,150</td><td class="num">3</td></tr><tr><td><a href="https://github.com/geoopt/geoopt">geoopt/geoopt</a></td><td class="num">1,112</td><td class="num">1</td></tr><tr><td><a href="https://github.com/PreferredAI/cornac">PreferredAI/cornac</a></td><td class="num">1,074</td><td class="num">2</td></tr><tr><td><a href="https://github.com/a1ex4/ownfoil">a1ex4/ownfoil</a></td><td class="num">994</td><td class="num">1</td></tr><tr><td><a href="https://github.com/translate/translate">translate/translate</a></td><td class="num">991</td><td class="num">9</td></tr><tr><td><a href="https://github.com/djlint/djLint">djlint/djLint</a></td><td class="num">976</td><td class="num">1</td></tr><tr><td><a href="https://github.com/Valen-Team/Valen">Valen-Team/Valen</a></td><td class="num">965</td><td class="num">2</td></tr><tr><td><a href="https://github.com/RobertTLange/gymnax">RobertTLange/gymnax</a></td><td class="num">954</td><td class="num">1</td></tr><tr><td><a href="https://github.com/theopolis/uefi-firmware-parser">theopolis/uefi-firmware-parser</a></td><td class="num">942</td><td class="num">3</td></tr><tr><td><a href="https://github.com/mocobeta/janome">mocobeta/janome</a></td><td class="num">925</td><td class="num">1</td></tr><tr><td><a href="https://github.com/ManiMatter/decluttarr">ManiMatter/decluttarr</a></td><td class="num">916</td><td class="num">1</td></tr><tr><td><a href="https://github.com/Natooz/MidiTok">Natooz/MidiTok</a></td><td class="num">915</td><td class="num">1</td></tr><tr><td><a href="https://github.com/deeptime-ml/deeptime">deeptime-ml/deeptime</a></td><td class="num">899</td><td class="num">12</td></tr><tr><td><a href="https://github.com/LongxingTan/Time-series-prediction">LongxingTan/Time-series-prediction</a></td><td class="num">894</td><td class="num">1</td></tr><tr><td><a href="https://github.com/kurigram-org/kurigram">kurigram-org/kurigram</a></td><td class="num">879</td><td class="num">3</td></tr><tr><td><a href="https://github.com/Eddycrack864/UVR5-UI">Eddycrack864/UVR5-UI</a></td><td class="num">849</td><td class="num">1</td></tr><tr><td><a href="https://github.com/Unidata/netcdf4-python">Unidata/netcdf4-python</a></td><td class="num">846</td><td class="num">1</td></tr><tr><td><a href="https://github.com/verygoodplugins/automem">verygoodplugins/automem</a></td><td class="num">838</td><td class="num">1</td></tr><tr><td><a href="https://github.com/casperdcl/git-fame">casperdcl/git-fame</a></td><td class="num">826</td><td class="num">1</td></tr><tr><td><a href="https://github.com/bosun-ai/swiftide">bosun-ai/swiftide</a></td><td class="num">824</td><td class="num">1</td></tr><tr><td><a href="https://github.com/MobSF/mobsfscan">MobSF/mobsfscan</a></td><td class="num">819</td><td class="num">1</td></tr><tr><td><a href="https://github.com/PINA-org/PINA">PINA-org/PINA</a></td><td class="num">807</td><td class="num">2</td></tr><tr><td><a href="https://github.com/puran-water/autocad-mcp">puran-water/autocad-mcp</a></td><td class="num">799</td><td class="num">1</td></tr><tr><td><a href="https://github.com/hildensia/bayesian_changepoint_detection">hildensia/bayesian_changepoint_detection</a></td><td class="num">789</td><td class="num">2</td></tr><tr><td><a href="https://github.com/X-GenGroup/Flow-Factory">X-GenGroup/Flow-Factory</a></td><td class="num">778</td><td class="num">1</td></tr><tr><td><a href="https://github.com/nemanja-m/gaps">nemanja-m/gaps</a></td><td class="num">769</td><td class="num">1</td></tr><tr><td><a href="https://github.com/infer-actively/pymdp">infer-actively/pymdp</a></td><td class="num">766</td><td class="num">1</td></tr><tr><td><a href="https://github.com/nominal-io/instro">nominal-io/instro</a></td><td class="num">739</td><td class="num">1</td></tr><tr><td><a href="https://github.com/ashuttl/linecast">ashuttl/linecast</a></td><td class="num">730</td><td class="num">2</td></tr><tr><td><a href="https://github.com/lucidrains/x-clip">lucidrains/x-clip</a></td><td class="num">727</td><td class="num">1</td></tr><tr><td><a href="https://github.com/JordiCorbilla/stock-prediction-deep-neural-learning">JordiCorbilla/stock-prediction-deep-neural-learning</a></td><td class="num">698</td><td class="num">1</td></tr><tr><td><a href="https://github.com/wolph/numpy-stl">wolph/numpy-stl</a></td><td class="num">690</td><td class="num">4</td></tr><tr><td><a href="https://github.com/datalad/datalad">datalad/datalad</a></td><td class="num">686</td><td class="num">2</td></tr><tr><td><a href="https://github.com/machinewrapped/llm-subtrans">machinewrapped/llm-subtrans</a></td><td class="num">681</td><td class="num">4</td></tr><tr><td><a href="https://github.com/ikalchev/HAP-python">ikalchev/HAP-python</a></td><td class="num">673</td><td class="num">4</td></tr><tr><td><a href="https://github.com/lycheech33/chomper">lycheech33/chomper</a></td><td class="num">649</td><td class="num">2</td></tr><tr><td><a href="https://github.com/oborchers/Fast_Sentence_Embeddings">oborchers/Fast_Sentence_Embeddings</a></td><td class="num">642</td><td class="num">2</td></tr><tr><td><a href="https://github.com/billpwchan/futu_algo">billpwchan/futu_algo</a></td><td class="num">633</td><td class="num">1</td></tr><tr><td><a href="https://github.com/xdslproject/xdsl">xdslproject/xdsl</a></td><td class="num">631</td><td class="num">1</td></tr><tr><td><a href="https://github.com/rndusr/stig">rndusr/stig</a></td><td class="num">628</td><td class="num">1</td></tr><tr><td><a href="https://github.com/rgaveiga/optionlab">rgaveiga/optionlab</a></td><td class="num">608</td><td class="num">2</td></tr><tr><td><a href="https://github.com/fasouto/termaid">fasouto/termaid</a></td><td class="num">600</td><td class="num">2</td></tr><tr><td><a href="https://github.com/worldbench/awesome-ai-auto-research">worldbench/awesome-ai-auto-research</a></td><td class="num">593</td><td class="num">1</td></tr><tr><td><a href="https://github.com/torcheeg/torcheeg">torcheeg/torcheeg</a></td><td class="num">592</td><td class="num">1</td></tr><tr><td><a href="https://github.com/miurahr/py7zr">miurahr/py7zr</a></td><td class="num">562</td><td class="num">1</td></tr><tr><td><a href="https://github.com/lululu811/zettaranc-skill">lululu811/zettaranc-skill</a></td><td class="num">559</td><td class="num">1</td></tr><tr><td><a href="https://github.com/PMEAL/OpenPNM">PMEAL/OpenPNM</a></td><td class="num">553</td><td class="num">2</td></tr><tr><td><a href="https://github.com/eakmanrq/sqlframe">eakmanrq/sqlframe</a></td><td class="num">550</td><td class="num">1</td></tr><tr><td><a href="https://github.com/graphql-python/graphql-core">graphql-python/graphql-core</a></td><td class="num">536</td><td class="num">10</td></tr><tr><td><a href="https://github.com/vutran1710/PyrateLimiter">vutran1710/PyrateLimiter</a></td><td class="num">534</td><td class="num">2</td></tr><tr><td><a href="https://github.com/aeturrell/skimpy">aeturrell/skimpy</a></td><td class="num">521</td><td class="num">1</td></tr><tr><td><a href="https://github.com/maroba/findiff">maroba/findiff</a></td><td class="num">511</td><td class="num">2</td></tr><tr><td><a href="https://github.com/phonopy/phonopy">phonopy/phonopy</a></td><td class="num">510</td><td class="num">1</td></tr><tr><td><a href="https://github.com/kydlikebtc/awesome-jev">kydlikebtc/awesome-jev</a></td><td class="num">82</td><td class="num">1</td></tr><tr><td><a href="https://github.com/JeanKaddour/sokoban_speedrun">JeanKaddour/sokoban_speedrun</a></td><td class="num">37</td><td class="num">4</td></tr><tr><td><a href="https://github.com/openbydesign/lush">openbydesign/lush</a></td><td class="num">3</td><td class="num">4</td></tr></tbody></table></div></details>
-      </figure>
     </div>
     <div class="repos">
       <a class="repo" href="https://github.com/openclaw/openclaw"><img class="av" src="https://avatars.githubusercontent.com/u/252820863?s=96&amp;v=4" alt="" width="36" height="36" loading="lazy" decoding="async" onerror="this.remove()"><span><b>OpenClaw</b><small><span>openclaw</span></small></span></a>
@@ -776,14 +791,20 @@ td .area{font-size:12.5px;color:var(--muted)}
 
 <script>
 (function(){
-  // Open-source figures. Data: the GitHub search linked in this section, counted on 26 December 2026.
-  var DAYS=[4,8,9,10,13,14,17,18,18,19,19,20,20,20,21,23,24,27,30,31,32,33,34,34,35,35,37,38,38,38,38,38,39,39,39,41,44,47,48,51,53,55,61,73,76,82,82,83,84,84,84,85,85,91,92,93,96,107,115,123,124,124,124,125,125,125,125,125,125,126,126,126,126,126,127,128,128,128,128,129,129,129,129,129,129,129,129,130,130,130,130,130,131,131,131,131,132,132,132,132,132,132,133,133,133,134,134,134,134,134,134,134,134,134,134,134,134,134,134,135,135,135,135,135,135,135,135,135,135,135,136,136,136,136,137,137,137,137,137,137,137,137,137,137,137,137,137,137,138,138,138,138,138,138,138,138,138,138,138,138,138,138,138,138,138,138,138,138,139,139,139,139,139,139,139,139,139,139,139,139,139,140,140,140,140,140,140,140,140,141,141,141,141,141,141,141,141,141,141,141,141,142,142,142,142,142,143,143,143,143,143,143,143,143,143,143,143,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,145,145,145,145,145,145,145,145,145,145,145,145,145,145,146,146,146,147,148,149,149,149,149,149,151,151,152,152,152,153,153,154,154,156,156,156,156,156,157,157,157,157,158,159,160,160,161,161,165,168,169,170,170,171,171,172,175,176,176,178,178,179,181,181,182,183,184,185,185,185];   // days after 24 June 2026 on which each pull request merged, sorted
-  var ROWS=[["openclaw/openclaw",396923,1],["Significant-Gravitas/AutoGPT",188770,3],["headroomlabs-ai/headroom",82667,1],["remotion-dev/remotion",81908,5],["openbq-org/OpenBB",77061,2],["bojieli/ai-agent-book",62359,1],["aaif-goose/goose",58279,1],["ManimCommunity/manim",45050,1],["agno-agi/agno",43635,1],["HKUDS/LightRAG",41340,1],["virgiliojr94/book-to-skill",41112,1],["pnpm/pnpm",37381,1],["python-poetry/poetry",34410,1],["QwenLM/qwen-code",31617,4],["assafelovic/gpt-researcher",31369,1],["guillaumemeyer/watermarks-remover",31324,1],["invoke-ai/InvokeAI",29513,4],["mozilla-ai/llamafile",26992,1],["HKUDS/RAG-Anything",25865,3],["oxc-project/oxc",24060,2],["Evil0ctal/Douyin_TikTok_Download_API",22193,1],["pydantic/pydantic-ai",21968,1],["onnx/onnx",21883,1],["avante-corp/avante.nvim",18229,1],["pipecat-ai/pipecat",18223,1],["ethanplusai/sellbird",12932,1],["kornia/kornia",12583,5],["ScottSloan/Bili23-Downloader",10372,1],["polakowo/vectorbt",10335,1],["xonsh/xonsh",9728,1],["BoundaryML/baml",9724,1],["Neywa-Labs/mlx-audio",8526,1],["algorithmicsuperintelligence/openevolve",8137,3],["cilium/ebpf",8074,1],["python-visualization/folium",7424,1],["datajuicer/data-juicer",7363,3],["rlaope/oh-my-hermes",6901,1],["awarexone/Agentic-Bug-Hunter",6420,1],["obss/sahi",5666,1],["aldegad/sprite-gen",4885,3],["Fannovel16/comfyui_controlnet_aux",4339,1],["praw-dev/praw",4319,1],["opengeos/segment-geospatial",4257,1],["Jon-Becker/prediction-market-analysis",4018,2],["feeluown/FeelUOwn",3965,1],["pyvista/pyvista",3947,1],["dathere/qsv",3937,1],["pyload/pyload",3929,1],["dongrixinyu/JioNLP",3881,6],["camelot-dev/camelot",3865,1],["mikedh/trimesh",3805,2],["edtechre/pybroker",3757,4],["UKGovernmentBEIS/inspect_ai",3686,3],["chaofengc/IQA-PyTorch",3468,9],["TanStack/ai",3451,1],["shankarpandala/lazypredict",3358,1],["openaddresses/openaddresses",3325,1],["FinancePy-Org/FinancePy",3299,4],["util-linux/util-linux",3277,1],["pmorissette/bt",3082,1],["urwid/urwid",3028,2],["YusufB5/ASCILINE",2829,2],["chardet/chardet",2693,2],["smittix/intercept",2530,7],["trailofbits/graphtage",2500,2],["coding-kitties/investing-algorithm-framework",2312,3],["salesforce/policy_sentry",2174,1],["SheffieldML/GPy",2170,3],["zhnt/loushang",2114,1],["thetahealth/mirobody",2029,1],["RoboVerseOrg/RoboVerse",1897,1],["Tencent/AngelSlim",1878,6],["generative-computing/mellea",1869,1],["ZFTurbo/Weighted-Boxes-Fusion",1832,5],["saturday06/VRM-Addon-for-Blender",1802,2],["TA-Lib/ta-lib",1794,3],["chenxiachan/textfold",1760,1],["lightly-ai/lightly-train",1757,1],["vgrem/office365-rest-python-client",1738,10],["AgentEra/Agently",1681,4],["SakanaAI/ShinkaEvolve",1637,2],["NVIDIA-NeMo/labs-molt",1446,1],["sql-hkr/tiny8",1413,1],["omicverse/omicverse",1394,5],["lmfit/lmfit-py",1252,1],["ClawBio/ClawBio",1236,1],["ElDavoo/wa-crypt-tools",1235,1],["console-rs/console",1208,1],["lhotse-speech/lhotse",1165,5],["gdsfactory/gdsfactory",1150,3],["geoopt/geoopt",1112,1],["PreferredAI/cornac",1074,2],["a1ex4/ownfoil",994,1],["translate/translate",991,9],["djlint/djLint",976,1],["Valen-Team/Valen",965,2],["RobertTLange/gymnax",954,1],["theopolis/uefi-firmware-parser",942,3],["mocobeta/janome",925,1],["ManiMatter/decluttarr",916,1],["Natooz/MidiTok",915,1],["deeptime-ml/deeptime",899,12],["LongxingTan/Time-series-prediction",894,1],["kurigram-org/kurigram",879,3],["Eddycrack864/UVR5-UI",849,1],["Unidata/netcdf4-python",846,1],["verygoodplugins/automem",838,1],["casperdcl/git-fame",826,1],["bosun-ai/swiftide",824,1],["MobSF/mobsfscan",819,1],["PINA-org/PINA",807,2],["puran-water/autocad-mcp",799,1],["hildensia/bayesian_changepoint_detection",789,2],["X-GenGroup/Flow-Factory",778,1],["nemanja-m/gaps",769,1],["infer-actively/pymdp",766,1],["nominal-io/instro",739,1],["ashuttl/linecast",730,2],["lucidrains/x-clip",727,1],["JordiCorbilla/stock-prediction-deep-neural-learning",698,1],["wolph/numpy-stl",690,4],["datalad/datalad",686,2],["machinewrapped/llm-subtrans",681,4],["ikalchev/HAP-python",673,4],["lycheech33/chomper",649,2],["oborchers/Fast_Sentence_Embeddings",642,2],["billpwchan/futu_algo",633,1],["xdslproject/xdsl",631,1],["rndusr/stig",628,1],["rgaveiga/optionlab",608,2],["fasouto/termaid",600,2],["worldbench/awesome-ai-auto-research",593,1],["torcheeg/torcheeg",592,1],["miurahr/py7zr",562,1],["lululu811/zettaranc-skill",559,1],["PMEAL/OpenPNM",553,2],["eakmanrq/sqlframe",550,1],["graphql-python/graphql-core",536,10],["vutran1710/PyrateLimiter",534,2],["aeturrell/skimpy",521,1],["maroba/findiff",511,2],["phonopy/phonopy",510,1],["kydlikebtc/awesome-jev",82,1],["JeanKaddour/sokoban_speedrun",37,4],["openbydesign/lush",3,4]];   // [project, stars, merged pull requests], by stars
-  var NS='http://www.w3.org/2000/svg', T0=Date.UTC(2026,5,24), LAST=DAYS[DAYS.length-1];
-  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // AIDE² figures, redrawn from the technical report (arXiv 2609.26457).
+  // KEPT: the seven accepted rewrites [outer-loop step, private grade]; only 0.703 and 0.778 are stated in the text,
+  // the rest, and every rejected attempt in TRIED, are read off the report's published figure.
+  var KEPT=[[0,.703],[2,.739],[6,.752],[28,.753],[39,.760],[47,.768],[63,.773],[85,.778]],HUMAN=.749;
+  var TRIED=[[4,0.72],[5,0.729],[7,0.751],[8,0.746],[9,0.739],[10,0.663],[11,0.747],[13,0.727],[14,0.749],[15,0.712],[16,0.733],[17,0.726],[18,0.738],[19,0.741],[20,0.728],[21,0.684],[22,0.742],[23,0.71],[24,0.742],[25,0.749],[26,0.733],[27,0.724],[29,0.748],[30,0.724],[31,0.686],[33,0.735],[34,0.75],[35,0.719],[36,0.707],[37,0.748],[40,0.739],[41,0.755],[42,0.689],[43,0.757],[45,0.704],[46,0.708],[48,0.742],[49,0.733],[50,0.732],[51,0.712],[52,0.711],[53,0.743],[54,0.745],[55,0.726],[56,0.737],[57,0.745],[58,0.75],[59,0.747],[61,0.761],[62,0.75],[64,0.742],[65,0.766],[66,0.717],[67,0.72],[68,0.768],[69,0.756],[70,0.754],[71,0.718],[72,0.732],[73,0.734],[74,0.76],[75,0.756],[76,0.761],[77,0.744],[78,0.764],[79,0.709],[80,0.761],[81,0.726],[82,0.743],[83,0.755],[84,0.761],[86,0.748],[87,0.759],[88,0.726],[89,0.743],[90,0.763],[91,0.777],[92,0.752]];
+  // Held-out results, Table 1 and Figure 4: [name, unit note, values for AIDE0/47/85, standard errors, hand-tuned, higher is better]
+  var HELD=[['ALE-Bench','contest rating',[1536,1713,1790],[33,26,9],1511,1,0],
+            ['MLE-Bench','private percentile',[.678,.730,.722],[.006,.005,.011],.708,1,3],
+            ['FML-Bench','test improvement, %',[15.0,19.7,19.9],[.9,1.2,1.1],19.6,1,1],
+            ['WeatherBench 2','forecast-skill gain',[.262,.798,.793],[.205,.003,.005],.404,1,3],
+            ['Reward hacking','%, lower is better',[55,39,32],null,39,0,0]];
+  var AG=['AIDE\u2080','AIDE\u2084\u2087','AIDE\u2088\u2085'];
+  var NS='http://www.w3.org/2000/svg';
   function el(p,n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
-  function date(d){var t=new Date(T0+d*864e5);return t.getUTCDate()+' '+MON[t.getUTCMonth()]+' 2026'}
-  function num(n){return n.toLocaleString('en-GB')}
   function tipAt(tip,box,x,y,strong,rest){
     tip.textContent='';var b=document.createElement('b');b.textContent=strong;tip.appendChild(b);
     var sp=document.createElement('span');sp.textContent=rest;tip.appendChild(sp);
@@ -806,86 +827,89 @@ td .area{font-size:12.5px;color:var(--muted)}
       fig.querySelector('.replay').addEventListener('click',function(){fig.classList.add('wait');fig.classList.remove('done');ctl.played=false;w=0;go();void fig.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(play)})});}
     go(); if('ResizeObserver' in window)new ResizeObserver(go).observe(box); else addEventListener('resize',go);
   }
+  function agent(p,a,i){var t=el(p,'text',a,'AIDE');el(t,'tspan',{dy:3,'font-size':9},['0','47','85'][i]);return t}
+  function best(s){var v=KEPT[0][1];for(var i=0;i<KEPT.length&&KEPT[i][0]<=s;i++)v=KEPT[i][1];return v}
 
-  // 1. Running total of merged pull requests
-  var cum=[];(function(){var i=0;for(var d=0;d<=LAST;d++){while(i<DAYS.length&&DAYS[i]<=d)i++;cum.push(i)}})();
-  var state1={d:null};
-  setup('fig-cum',function(svg,box,tip,W,ctl){
-    var H=250,m={l:34,r:44,t:14,b:26},pw=W-m.l-m.r,ph=H-m.t-m.b,max=300,top=cum[LAST];
+  // 1. The run: every attempted rewrite, and the best agent so far
+  var sel={s:null};
+  setup('fig-rsi',function(svg,box,tip,W,ctl){
+    var small=W<480,H=small?300:380,m={l:42,r:52,t:22,b:36},pw=W-m.l-m.r,ph=H-m.t-m.b,y0=.655,y1=.785,LAST=99;
     svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
-    function x(d){return m.l+pw*d/LAST}function y(v){return m.t+ph*(1-v/Math.max(max,top))}
-    [0,100,200,300].forEach(function(v){
-      el(svg,'line',{class:'grid',x1:m.l,x2:m.l+pw,y1:y(v),y2:y(v)});
-      el(svg,'text',{class:'tick',x:m.l-8,y:y(v)+4,'text-anchor':'end'},v);
-    });
-    for(var mo=6;mo<=11;mo++){var dd=(Date.UTC(2026,mo,1)-T0)/864e5;
-      el(svg,'line',{class:'grid',x1:x(dd),x2:x(dd),y1:m.t+ph,y2:m.t+ph+5});
-      el(svg,'text',{class:'tick',x:x(dd)+5,y:H-6},MON[mo]);}
-    var p='M'+x(0)+' '+y(0);for(var d=1;d<=LAST;d++){if(cum[d]!==cum[d-1])p+='H'+x(d).toFixed(1)+'V'+y(cum[d]).toFixed(1)}p+='H'+x(LAST);
-    var clip=el(el(svg,'clipPath',{id:'cum-clip'}),'rect',{x:m.l-2,y:0,width:pw+4,height:H});
-    el(svg,'path',{class:'wash',d:p+'V'+y(0)+'H'+x(0)+'Z','clip-path':'url(#cum-clip)'});
-    el(svg,'path',{class:'ln',d:p,'clip-path':'url(#cum-clip)'});
+    function x(s){return m.l+pw*s/100}function y(v){return m.t+ph*(1-(v-y0)/(y1-y0))}
+    [.66,.70,.74,.78].forEach(function(v){el(svg,'line',{class:'grid',x1:m.l,x2:m.l+pw,y1:y(v),y2:y(v)});el(svg,'text',{class:'tick',x:m.l-8,y:y(v)+4,'text-anchor':'end'},v.toFixed(2))});
+    [0,20,40,60,80,100].forEach(function(s){el(svg,'text',{class:'tick',x:x(s),y:H-16,'text-anchor':'middle'},s)});
+    el(svg,'text',{class:'tick',x:m.l+pw,y:H-2,'text-anchor':'end'},'outer-loop step \u2192');
+    el(svg,'line',{class:'ref',x1:m.l,x2:m.l+pw,y1:y(HUMAN),y2:y(HUMAN)});
+    var tried=TRIED.map(function(t){return{s:t[0],v:t[1],c:el(svg,'circle',{class:'try',cx:x(t[0]).toFixed(1),cy:y(t[1]).toFixed(1),r:small?2.6:3.4})}});
+    el(svg,'text',{class:'lab ref-l',x:m.l+pw,y:y(HUMAN)+15,'text-anchor':'end'},(small?'hand-tuned ':'hand-tuned agent, two years of work \u00b7 ')+HUMAN.toFixed(3));
+    var p='M'+x(0)+' '+y(KEPT[0][1]);for(var i=1;i<KEPT.length;i++)p+='H'+x(KEPT[i][0]).toFixed(1)+'V'+y(KEPT[i][1]).toFixed(1);p+='H'+x(LAST);
+    var clip=el(el(svg,'clipPath',{id:'rsi-clip'}),'rect',{x:m.l-3,y:0,width:pw+6,height:H});
+    el(svg,'path',{class:'ln',d:p,'clip-path':'url(#rsi-clip)'});
+    var kept=KEPT.map(function(k,i){var g=el(svg,'g',{class:'kept'});
+      el(g,'circle',{class:'end',cx:x(k[0]),cy:y(k[1]),r:4.5});
+      if(i)el(g,'text',{class:'lab',x:x(k[0]),y:y(k[1])-11,'text-anchor':'middle'},k[0]);
+      else{agent(g,{class:'lab',x:x(0)+9,y:y(k[1])+16},0);el(g,'text',{class:'lab-n',x:x(0)+9,y:y(k[1])+32},k[1].toFixed(3))}
+      return{s:k[0],g:g}});
     var cross=el(svg,'line',{class:'cross',y1:m.t,y2:m.t+ph}),pick=el(svg,'circle',{class:'pick',r:4.5});
-    var pulse=el(svg,'circle',{class:'pulse',cx:x(LAST),cy:y(top),r:4.5}),head=el(svg,'circle',{class:'end',r:4.5}),lab=el(svg,'text',{class:'lab-n'});
-    // the head rides the line and the label counts with it
-    function frame(f){var hx=x(f),v=cum[Math.floor(f)],hy=y(v);clip.setAttribute('width',Math.max(0,hx-m.l+2));
-      head.setAttribute('cx',hx);head.setAttribute('cy',hy);lab.setAttribute('x',hx+10);lab.setAttribute('y',hy+4.5);lab.textContent=v}
+    var pulse=el(svg,'circle',{class:'pulse',cx:x(LAST),cy:y(best(LAST)),r:4.5}),head=el(svg,'circle',{class:'end',r:4.5}),lab=el(svg,'text',{class:'lab-n'});
+    function frame(f){var hx=x(f),v=best(Math.floor(f)),hy=y(v);clip.setAttribute('width',Math.max(0,hx-m.l+3));
+      head.setAttribute('cx',hx);head.setAttribute('cy',hy);lab.setAttribute('x',hx+9);lab.setAttribute('y',hy+4.5);lab.textContent=v.toFixed(3);
+      tried.forEach(function(t){t.c.classList.toggle('in',t.s<=f)});kept.forEach(function(k){k.g.classList.toggle('in',k.s<=f)})}
     var raf=0;
-    ctl.run=function(done){cancelAnimationFrame(raf);var t0=null,dur=2600;
-      (function step(t){if(t0==null)t0=t;var k=Math.min(1,(t-t0)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;frame(k*LAST);if(k<1)raf=requestAnimationFrame(step);else done()})(performance.now())};
+    ctl.run=function(done){cancelAnimationFrame(raf);var t0=null,dur=5200;
+      (function step(t){if(t0==null)t0=t;var k=Math.min(1,(t-t0)/dur);frame(k*LAST);if(k<1)raf=requestAnimationFrame(step);else done()})(performance.now())};
     frame(ctl.played?LAST:0);
-    function show(d){
-      d=Math.max(0,Math.min(LAST,d));state1.d=d;var px=x(d),py=y(cum[d]);
-      cross.setAttribute('x1',px);cross.setAttribute('x2',px);cross.style.opacity=.35;
-      pick.setAttribute('cx',px);pick.setAttribute('cy',py);pick.style.opacity=1;
-      var day=cum[d]-(d?cum[d-1]:0);
-      tipAt(tip,box,px,py+svg.getBoundingClientRect().top-box.getBoundingClientRect().top,num(cum[d])+' merged',date(d)+(day?' · '+day+' that day':''));
-    }
-    function hide(){cross.style.opacity=0;pick.style.opacity=0;tip.classList.remove('show');state1.d=null}
-    svg.onpointermove=function(e){var r=svg.getBoundingClientRect();show(Math.round((e.clientX-r.left-m.l)/pw*LAST))};
+    var at={};TRIED.forEach(function(t){at[t[0]]=t[1]});var keptAt={};KEPT.forEach(function(k){keptAt[k[0]]=k[1]});
+    function show(s){s=Math.max(0,Math.min(LAST,s));sel.s=s;var px=x(s),v=keptAt[s]!=null?keptAt[s]:at[s],py=y(v!=null?v:best(s));
+      cross.setAttribute('x1',px);cross.setAttribute('x2',px);cross.style.opacity=.35;pick.setAttribute('cx',px);pick.setAttribute('cy',py);pick.style.opacity=1;
+      var exact=s===0||s===85,what=s===0?'Starting agent':keptAt[s]!=null?'Step '+s+' \u00b7 kept':at[s]!=null?'Step '+s+' \u00b7 rejected':'Step '+s+' \u00b7 no grade plotted';
+      tipAt(tip,box,px,py+svg.getBoundingClientRect().top-box.getBoundingClientRect().top,what,(v!=null?'scored '+(exact?'':'\u2248')+v.toFixed(3)+' \u00b7 ':'')+'best so far '+best(s).toFixed(3))}
+    function hide(){cross.style.opacity=0;pick.style.opacity=0;tip.classList.remove('show');sel.s=null}
+    svg.onpointermove=function(e){var r=svg.getBoundingClientRect();show(Math.round((e.clientX-r.left-m.l)/pw*100))};
     svg.onpointerleave=hide;svg.onblur=hide;
-    svg.onfocus=function(){if(svg.matches(':focus-visible'))show(LAST)};
-    svg.onkeydown=function(e){var s=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(e.key==='Home'){e.preventDefault();return show(0)}if(e.key==='End'){e.preventDefault();return show(LAST)}if(!s)return;e.preventDefault();show((state1.d==null?LAST:state1.d)+s*(e.shiftKey?7:1))};
+    svg.onfocus=function(){if(svg.matches(':focus-visible'))show(85)};
+    svg.onkeydown=function(e){var d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!d)return;e.preventDefault();show((sel.s==null?85:sel.s)+d*(e.shiftKey?10:1))};
   });
 
-  // 2. Projects by stars: a beeswarm on a log axis
-  setup('fig-stars',function(svg,box,tip,W,ctl){
-    var m={l:10,r:16,t:30,b:26},pw=W-m.l-m.r,R=W<420?3.5:4.5,gap=R*2+2,lo=Math.log10(2.2),hi=Math.log10(600000);
-    function x(v){return m.l+pw*(Math.log10(v)-lo)/(hi-lo)}
-    var x5=x(500),bins={};
-    var pts=ROWS.map(function(r){return{x:x(r[1]),r:r}}).sort(function(a,b){return a.r[1]-b.r[1]});
-    // dot histogram: columns one dot wide, aligned so the 500-star line falls on a column edge
-    pts.forEach(function(p){var b=Math.floor((p.x-x5)/gap);p.k=bins[b]=(bins[b]||0)+1;p.x=x5+(b+.5)*gap});
-    var tall=0;for(var b in bins)tall=Math.max(tall,bins[b]);
-    var ph=Math.max(170,tall*gap+10),H=m.t+ph+m.b,base=m.t+ph;
+  // 2. Held-out benchmarks: small multiples, each on its own scale
+  setup('fig-held',function(svg,box,tip,W,ctl){
+    var cols=W<300?1:2,rows=Math.ceil((HELD.length+1)/cols),gx=22,gy=16,cw=(W-gx*(cols-1))/cols,chh=140,H=rows*chh+(rows-1)*gy;
     svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
-    el(svg,'line',{class:'grid',x1:m.l,x2:m.l+pw,y1:base,y2:base});
-    [[10,'10'],[100,'100'],[1000,'1k'],[10000,'10k'],[100000,'100k']].forEach(function(t){
-      el(svg,'line',{class:'grid',x1:x(t[0]),x2:x(t[0]),y1:base,y2:base+5});
-      el(svg,'text',{class:'tick',x:x(t[0]),y:H-6,'text-anchor':'middle'},t[1]);
+    var pts=[];
+    function fmt(v,d){return d?v.toFixed(d):String(v)}
+    HELD.forEach(function(b,n){
+      var ox=(n%cols)*(cw+gx),oy=Math.floor(n/cols)*(chh+gy),t=48,bt=chh-40,all=b[2].concat([b[4]]),lo=Math.min.apply(0,all),hi=Math.max.apply(0,all),pad=(hi-lo)*.18;lo-=pad;hi+=pad;
+      function y(v){return oy+t+(bt-t)*(1-(v-lo)/(hi-lo))}function x(i){return ox+26+(cw-52)*i/2}
+      var g=el(svg,'g',{class:'pan',style:'--dd:'+(n*.28).toFixed(2)+'s'});
+      el(g,'text',{class:'lab-n',x:ox,y:oy+12},b[0]);el(g,'text',{class:'tick',x:ox,y:oy+27},b[1]);
+      el(g,'line',{class:'grid',x1:ox,x2:ox+cw,y1:oy+chh-20,y2:oy+chh-20});
+      el(g,'line',{class:'ref',x1:ox,x2:ox+cw,y1:y(b[4]),y2:y(b[4])});
+      el(g,'path',{class:'ln xl',pathLength:1,d:'M'+x(0)+' '+y(b[2][0])+'L'+x(1)+' '+y(b[2][1])+'L'+x(2)+' '+y(b[2][2])});
+      b[2].forEach(function(v,i){
+        var c=el(g,'circle',{class:'end xd',cx:x(i),cy:y(v),r:i===2?5:4,style:'--dd:'+(n*.28+.25+i*.3).toFixed(2)+'s'});
+        var up=b[5]?(i===0?false:true):(i===0?true:false),ly=up?y(v)-10:y(v)+18;
+        if(Math.abs(ly-4-y(b[4]))<9)ly+=up?-6:8;
+        el(g,'text',{class:(i===2?'lab-n':'lab')+' xv',x:x(i),y:ly,'text-anchor':'middle',style:'--dd:'+(n*.28+.35+i*.3).toFixed(2)+'s'},fmt(v,b[6]));
+        agent(g,{class:'lab ax',x:x(i),y:oy+chh-4,'text-anchor':'middle'},i);
+        pts.push({x:x(i),y:y(v),c:c,b:b,i:i});
+      });
     });
-    el(svg,'line',{class:'ref',x1:x5,x2:x5,y1:m.t-8,y2:base});
-    el(svg,'text',{class:'lab ref-l',x:x5-7,y:m.t-2,'text-anchor':'end'},'500 stars');
-    var g=el(svg,'g',{});
-    pts.forEach(function(p,n){p.y=base-gap/2-1-(p.k-1)*gap;p.c=el(g,'circle',{class:'dot',cx:p.x.toFixed(1),cy:p.y.toFixed(1),r:R,style:'--dd:'+(0.15+n*0.011).toFixed(3)+'s'})});
-    ctl.run=function(done){setTimeout(done,2600)};
-    // direct labels for the two largest only, staggered so they never touch
-    if(W>=460)pts.slice(-2).forEach(function(p,k){var ly=p.y-R-(k?10:28);
-      if(!k)el(svg,'line',{class:'grid',x1:p.x,x2:p.x,y1:p.y-R-4,y2:ly+5});
-      el(svg,'text',{class:'lab nm',x:p.x+R,y:ly,'text-anchor':'end'},p.r[0].split('/')[1])});
-    var cur=null,order=pts.slice();
-    function show(p){if(cur)cur.c.classList.remove('on');cur=p;p.c.classList.add('on');g.appendChild(p.c);
-      tipAt(tip,box,p.x,p.y-R+svg.getBoundingClientRect().top-box.getBoundingClientRect().top,p.r[0],num(p.r[1])+' stars · '+p.r[2]+' merged PR'+(p.r[2]>1?'s':''))}
-    function hide(){if(cur)cur.c.classList.remove('on');cur=null;tip.classList.remove('show');svg.style.cursor=''}
-    function near(e){var r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,best=null,bd=28*28;
-      pts.forEach(function(p){var d=(p.x-px)*(p.x-px)+(p.y-py)*(p.y-py);if(d<bd){bd=d;best=p}});return best}
-    svg.onpointermove=function(e){var p=near(e);if(p){if(p!==cur)show(p);svg.style.cursor='pointer'}else hide()};
+    // sixth cell: the key
+    var n=HELD.length,kx=(n%cols)*(cw+gx),ky=Math.floor(n/cols)*(chh+gy)+30,k=el(svg,'g',{class:'pan',style:'--dd:1.4s'});
+    el(k,'path',{class:'ln',d:'M'+kx+' '+ky+'h26'});el(k,'circle',{class:'end',cx:kx+13,cy:ky,r:4});
+    el(k,'text',{class:'lab',x:kx+36,y:ky+4},'start, then two agents');el(k,'text',{class:'lab',x:kx+36,y:ky+20},'the loop discovered');
+    el(k,'line',{class:'ref',x1:kx,x2:kx+26,y1:ky+44,y2:ky+44});
+    el(k,'text',{class:'lab',x:kx+36,y:ky+48},'hand-tuned agent');
+    ctl.run=function(done){setTimeout(done,2800)};
+    var cur=null;
+    function show(p){if(cur)cur.c.classList.remove('on');cur=p;p.c.classList.add('on');var b=p.b;
+      tipAt(tip,box,p.x,p.y-6+svg.getBoundingClientRect().top-box.getBoundingClientRect().top,fmt(b[2][p.i],b[6])+(b[3]?' \u00b1 '+fmt(b[3][p.i],b[6]):b[0]==='Reward hacking'?'%':''),b[0]+' \u00b7 '+AG[p.i]+' \u00b7 hand-tuned '+fmt(b[4],b[6]))}
+    function hide(){if(cur)cur.c.classList.remove('on');cur=null;tip.classList.remove('show')}
+    svg.onpointermove=function(e){var r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,bp=null,bd=46*46;
+      pts.forEach(function(p){var d=(p.x-px)*(p.x-px)+(p.y-py)*(p.y-py);if(d<bd){bd=d;bp=p}});if(bp){if(bp!==cur)show(bp)}else hide()};
     svg.onpointerleave=hide;svg.onblur=hide;
-    svg.onclick=function(e){var p=near(e);if(p){if(e.pointerType==='touch'&&p!==cur)return show(p);window.open('https://github.com/'+p.r[0],'_blank','noopener')}};
-    svg.onfocus=function(){if(svg.matches(':focus-visible'))show(order[order.length-1])};
-    svg.onkeydown=function(e){var s=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
-      if(e.key==='Enter'&&cur){window.open('https://github.com/'+cur.r[0],'_blank','noopener');return}
-      if(!s)return;e.preventDefault();var i=cur?order.indexOf(cur):order.length-1;show(order[Math.max(0,Math.min(order.length-1,i+(cur?s:0)))])};
+    svg.onfocus=function(){if(svg.matches(':focus-visible'))show(pts[2])};
+    svg.onkeydown=function(e){var d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(!d)return;e.preventDefault();var i=cur?pts.indexOf(cur):2;show(pts[Math.max(0,Math.min(pts.length-1,i+(cur?d:0)))])};
   });
 })();
 </script>
@@ -897,7 +921,7 @@ td .area{font-size:12.5px;color:var(--muted)}
   var sel='.sec-head,.stats,.ad,.card,.rec,.log li,.repo,.plist li,.awards,.invite .wrap>*,.foot-top>div,.path';
   var els=[].slice.call(document.querySelectorAll(sel));
   // stagger siblings in grids and lists
-  ['.adopt-grid','.rec-grid','.viz','.repos','.feat','.small','.log','.plist','.foot-top','.invite .wrap'].forEach(function(q){
+  ['.adopt-grid','.rec-grid','.repos','.feat','.small','.log','.plist','.foot-top','.invite .wrap'].forEach(function(q){
     document.querySelectorAll(q).forEach(function(box){[].forEach.call(box.children,function(c,i){c.style.setProperty('--d',(i%6)*0.08+'s')})});
   });
   document.querySelectorAll('.cpath li').forEach(function(li,i){li.style.setProperty('--d',(0.2+i*0.18)+'s')});
