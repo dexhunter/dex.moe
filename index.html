@@ -122,7 +122,32 @@ section[id]{scroll-margin-top:52px}
 /* chips turn against their orbit so the words stay upright */
 .orbits .chip{transform-box:fill-box;transform-origin:center;animation:spin var(--t,80s) linear infinite reverse}
 .orbits .rev .chip{animation-direction:normal}
-.orbits .chip rect{fill:var(--ai);stroke:var(--ai-line);stroke-width:1}
+.orbits .chip{pointer-events:auto;cursor:pointer;outline:none}
+.orbits .chip rect{fill:var(--ai);stroke:var(--ai-line);stroke-width:1;transition:stroke .2s ease,fill .2s ease}
+.orbits .chip:hover rect,.orbits .chip:focus-visible rect,.orbits .chip.on rect{stroke:var(--star);fill:var(--ai-2)}
+.orbits .chip:hover text,.orbits .chip:focus-visible text,.orbits .chip.on text{fill:var(--on-ai)}
+.orbits .chip:focus-visible rect{stroke-width:2}
+.portrait.open .orb,.portrait.open .chip{animation-play-state:paused}
+.orb-hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);margin:0;font:400 11.5px/1 var(--mono);letter-spacing:.06em;color:var(--on-ai-3);transition:opacity .25s ease}
+.portrait.open .orb-hint{opacity:0}
+@media (hover:none),(max-width:860px){.orb-hint{display:none}}
+/* Explanation panel for the orbiting words */
+.lens{position:absolute;left:50%;top:50%;z-index:6;width:min(380px,calc(100vw - 32px));max-height:min(78vh,560px);overflow:auto;padding:18px 20px 16px;border-radius:16px;background:#0d1634;border:1px solid var(--ai-line);box-shadow:0 24px 48px rgba(0,0,0,.35);color:var(--on-ai-2);font-size:13.5px;line-height:1.5;text-align:left;opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.lens.show{opacity:1;transform:translate(-50%,-50%)}
+.lens header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.lens h3{margin:0;font:500 13px/1 var(--mono);letter-spacing:.04em;color:var(--star)}
+.lens .x{display:grid;place-items:center;width:28px;height:28px;margin:-6px -8px -6px 0;padding:0;border:0;border-radius:50%;background:none;color:var(--on-ai-3);cursor:pointer}
+.lens .x:hover,.lens .x:focus-visible{color:var(--on-ai);background:rgba(242,238,228,.1)}
+.lens .x svg{width:12px;height:12px}
+.portrait .lens p{margin:0 0 10px;font-size:13.5px;line-height:1.5;max-width:none}
+.portrait .lens p.what{font:400 16px/1.4 var(--serif);color:var(--on-ai)}
+.lens .how b{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--on-ai-3);margin-bottom:2px}
+.lens ul{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--ai-line);display:grid;gap:10px}
+.lens li a{color:var(--on-ai);font-weight:500;text-decoration:underline;text-decoration-color:rgba(242,238,228,.35);text-underline-offset:3px}
+.lens li a:hover{text-decoration-color:var(--star)}
+.lens li small{font:400 11.5px/1 var(--mono);color:var(--on-ai-3);margin-left:6px}
+.lens li span{display:block;font-size:13px}
+@media (max-width:860px){.lens{top:4px;transform:translate(-50%,0) scale(.96)}.lens.show{transform:translate(-50%,0)}}
 .orbits .chip text{font:500 13px var(--mono);fill:var(--on-ai-2);letter-spacing:.02em}
 .orbits .arc{fill:none;stroke:var(--star);stroke-width:2;stroke-linecap:round;stroke-dasharray:22 78;opacity:.9}
 .orbits .sat{fill:var(--on-ai)}
@@ -479,12 +504,14 @@ td .area{font-size:12.5px;color:var(--muted)}
       </div>
     </div>
     <div class="portrait">
-      <svg class="orbits" viewBox="0 0 500 500" aria-hidden="true">
+      <svg class="orbits" viewBox="0 0 500 500" role="group" aria-label="The four things a self-improving agent rewrites. Choose one for an explanation and related papers.">
         <circle class="ring" cx="250" cy="250" r="168"/><circle class="ring dash" cx="250" cy="250" r="226"/>
         <g class="orb" style="--t:14s"><circle class="arc" cx="250" cy="250" r="140" pathLength="100"/><circle class="gold" cx="390" cy="250" r="5"/></g>
-        <g class="orb" style="--t:48s"><g class="chip" style="--t:48s"><rect x="387.0" y="235" width="62" height="30" rx="15"/><text x="418" y="255" text-anchor="middle">code</text></g><g class="chip" style="--t:48s"><rect x="49.0" y="235" width="66" height="30" rx="15"/><text x="82" y="255" text-anchor="middle">tools</text></g></g>
-        <g class="orb rev" style="--t:80s"><g class="chip" style="--t:80s"><rect x="206.0" y="9" width="88" height="30" rx="15"/><text x="250" y="29" text-anchor="middle">context</text></g><g class="chip" style="--t:80s"><rect x="215.0" y="461" width="70" height="30" rx="15"/><text x="250" y="481" text-anchor="middle">skills</text></g><circle class="halo" cx="90.2" cy="90.2" r="9"/><path class="gold" d="M90.2 78.2c1.2 7 3.4 9.4 10.4 10.6-7 1.2-9.2 3.6-10.4 10.6-1.2-7-3.4-9.4-10.4-10.6 7-1.2 9.2-3.6 10.4-10.6z"/></g>
+        <g class="orb" style="--t:48s"><g class="chip" data-k="code" tabindex="0" role="button" aria-expanded="false" aria-controls="lens" aria-label="code: what it means and how to build it" style="--t:48s"><rect x="387.0" y="235" width="62" height="30" rx="15"/><text x="418" y="255" text-anchor="middle">code</text></g><g class="chip" data-k="tools" tabindex="0" role="button" aria-expanded="false" aria-controls="lens" aria-label="tools: what it means and how to build it" style="--t:48s"><rect x="49.0" y="235" width="66" height="30" rx="15"/><text x="82" y="255" text-anchor="middle">tools</text></g></g>
+        <g class="orb rev" style="--t:80s"><g class="chip" data-k="context" tabindex="0" role="button" aria-expanded="false" aria-controls="lens" aria-label="context: what it means and how to build it" style="--t:80s"><rect x="206.0" y="9" width="88" height="30" rx="15"/><text x="250" y="29" text-anchor="middle">context</text></g><g class="chip" data-k="skills" tabindex="0" role="button" aria-expanded="false" aria-controls="lens" aria-label="skills: what it means and how to build it" style="--t:80s"><rect x="215.0" y="461" width="70" height="30" rx="15"/><text x="250" y="481" text-anchor="middle">skills</text></g><circle class="halo" cx="90.2" cy="90.2" r="9"/><path class="gold" d="M90.2 78.2c1.2 7 3.4 9.4 10.4 10.6-7 1.2-9.2 3.6-10.4 10.6-1.2-7-3.4-9.4-10.4-10.6 7-1.2 9.2-3.6 10.4-10.6z"/></g>
       </svg>
+      <p class="orb-hint" aria-hidden="true">hover a word</p>
+      <aside class="lens" id="lens" aria-live="polite" hidden></aside>
       <figure><img src="https://avatars.githubusercontent.com/u/6930518?v=4&amp;s=600" alt="Portrait of Dex Hunter" width="250" height="250" onerror="this.onerror=null;this.src='assets/avatar.jpg'"></figure>
     </div>
   </div>
@@ -954,6 +981,35 @@ td .area{font-size:12.5px;color:var(--muted)}
     if(y<=120)top.classList.remove('away');else if(d>6)top.classList.add('away');else if(d<-6)top.classList.remove('away');
     if(Math.abs(d)>6||y<=24)last=y}
   addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});upd();
+})();
+</script>
+<script>
+(function(){
+  // Hero orbit: each word opens a short explanation with related papers (titles and dates checked against arXiv)
+  var RSI={"code":{"what":"The agent's own source: its search loop, prompts and scaffolding.","how":"Let an outer agent propose rewrites of the inner one, score each rewrite on tasks it has not seen, and keep it only if the score goes up.","refs":[["Self-Taught Optimizer (STOP)","Zelikman et al., 2023","2310.02304","A scaffolding program that uses a language model to improve programs is pointed at itself."],["Darwin Gödel Machine","Zhang et al., 2025","2505.22954","Coding agents rewrite their own code; each change is validated on benchmarks and kept in a growing archive."],["AIDE²","Weco AI, 2026","2609.26457","My own work: an outer AIDE rewrites AIDE's code. Seven of 100 rewrites were kept, and the gains held on four held-out benchmarks."]]},"tools":{"what":"Functions the agent can call instead of reasoning everything out in text.","how":"When a sub-problem keeps coming back, have the agent write a function for it, test it, and add it to its toolbox.","refs":[["LLMs as Tool Makers (LATM)","Cai et al., 2023","2305.17126","One model writes reusable Python tools; a lighter model uses them to solve later tasks."],["CREATOR","Qian et al., 2023","2305.14318","The model creates its own tools from documentation and code, separating the abstract work of making a tool from the concrete work of using it."]]},"context":{"what":"What the agent reads before it acts: instructions, notes and lessons from earlier runs.","how":"After each run, write down what worked and what failed, and add it to a playbook in small edits rather than rewriting the whole thing.","refs":[["Reflexion","Shinn et al., 2023","2303.11366","Agents reflect in words on failed attempts and keep those reflections in memory for the next try."],["Dynamic Cheatsheet","Suzgun et al., 2025","2504.07952","Gives a black-box model a persistent, evolving memory of strategies and code that it reuses at test time."],["Agentic Context Engineering (ACE)","Zhang et al., 2025","2510.04618","Treats context as an evolving playbook, updated in small increments so detail is not eroded by repeated rewriting."]]},"skills":{"what":"Reusable procedures the agent has learned, stored as code and instructions it loads when needed.","how":"Save a solution that worked as a named skill, retrieve it when a similar task appears, and revise it when it fails.","refs":[["Voyager","Wang et al., 2023","2305.16291","A Minecraft agent that builds an ever-growing library of executable skills and reuses them on new tasks."],["SkillWeaver","Zheng et al., 2025","2504.07079","Web agents explore sites, distil what they learn into reusable skills, and hone them through practice."]]}};
+  var box=document.querySelector('.portrait'),lens=document.getElementById('lens');if(!box||!lens)return;
+  var chips=[].slice.call(box.querySelectorAll('.chip[data-k]')),cur=null,pinned=false,timer=0;
+  function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function open(k,pin){clearTimeout(timer);if(pin!=null)pinned=pin;if(cur===k)return;cur=k;var d=RSI[k];
+    lens.textContent='';var hd=h('header');hd.appendChild(h('h3','',k));
+    var x=h('button','x');x.type='button';x.setAttribute('aria-label','Close');x.innerHTML='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg>';
+    x.addEventListener('click',function(){var c=box.querySelector('.chip.on');close();if(c)c.focus()});hd.appendChild(x);lens.appendChild(hd);
+    lens.appendChild(h('p','what',d.what));var how=h('p','how');how.appendChild(h('b','','To build it'));how.appendChild(document.createTextNode(d.how));lens.appendChild(how);
+    var ul=h('ul');d.refs.forEach(function(r){var li=h('li'),a=h('a','',r[0]);a.href='https://arxiv.org/abs/'+r[2];li.appendChild(a);li.appendChild(h('small','',r[1]));li.appendChild(h('span','',r[3]));ul.appendChild(li)});lens.appendChild(ul);
+    chips.forEach(function(c){var on=c.dataset.k===k;c.classList.toggle('on',on);c.setAttribute('aria-expanded',on)});
+    lens.hidden=false;box.classList.add('open');void lens.offsetWidth;lens.classList.add('show');lens.scrollTop=0}
+  function close(){clearTimeout(timer);if(!cur)return;cur=null;pinned=false;lens.classList.remove('show');box.classList.remove('open');
+    chips.forEach(function(c){c.classList.remove('on');c.setAttribute('aria-expanded','false')});setTimeout(function(){if(!cur)lens.hidden=true},240)}
+  function later(){if(pinned)return;clearTimeout(timer);timer=setTimeout(close,320)}
+  chips.forEach(function(c){var k=c.dataset.k;
+    c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')open(k)});
+    c.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')later()});
+    c.addEventListener('click',function(){if(cur===k&&pinned)close();else{cur=cur===k?cur:null;open(k,true);pinned=true}});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.dispatchEvent(new MouseEvent('click'))}})});
+  lens.addEventListener('pointerenter',function(){clearTimeout(timer)});
+  lens.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')later()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){var c=box.querySelector('.chip.on');close();if(c&&lens.contains(document.activeElement)||document.activeElement===document.body)c&&c.focus()}});
+  document.addEventListener('pointerdown',function(e){if(cur&&!lens.contains(e.target)&&!e.target.closest('.chip'))close()});
 })();
 </script>
 <script>
